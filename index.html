@@ -87,7 +87,7 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%}*{min-width:0}</styl
 <div class="avatar">AS</div>
 <h3>Abdulbasit Sherefa</h3>
 <p>English tutor sharing daily English learning content and teaching students online — grammar, vocabulary and speaking made simple.</p>
-<div class="stats"><div class="stat"><b>Daily</b>Posts</div><div class="stat"><b>Online</b>Classes</div><div class="stat"><b>1-to-1</b>Coaching</div></div>
+<div id="featuredBlog" style="margin-top:22px;background:var(--sky);border-radius:18px;padding:18px"></div><div class="stats"><div class="stat"><b>Daily</b>Posts</div><div class="stat"><b>Online</b>Classes</div><div class="stat"><b>1-to-1</b>Coaching</div></div>
 </div>
 </div></div>
 
@@ -182,15 +182,18 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%}*{min-width:0}</styl
 <script>
 if(localStorage.theme==='dark')document.body.classList.add('dark');
 document.getElementById('year').textContent=new Date().getFullYear();
-const seed=[
-{t:'5 Words to Sound Fluent',c:'Vocabulary',b:'Use actually, basically, especially, probably and finally to sound natural in conversation.'},
+const today=new Date().toISOString();const seed=[
+{d:today,t:'5 Words to Sound Fluent',c:'Vocabulary',b:'Use actually, basically, especially, probably and finally to sound natural in conversation.'},
 {t:'Present Simple vs Present Continuous',c:'Grammar',b:'I work every day (habit) vs I am working now (happening now).'},
 {t:'Speak Every Day: 5-Minute Challenge',c:'Speaking',b:'Talk about your day in English for five minutes. Do not stop — fluency comes from practice.'}];
 function render(){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');
 document.getElementById('posts').innerHTML=[...mine,...seed].map(p=>`<article class="card reveal show"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p></article>`).join('')}
 function addPost(f){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');
-mine.unshift({t:f.title.value,c:f.cat.value,b:f.body.value});localStorage.setItem('basitPosts',JSON.stringify(mine));f.reset();render();location.hash='#blog'}
+mine.unshift({d:new Date().toISOString(),t:f.title.value,c:f.cat.value,b:f.body.value});localStorage.setItem('basitPosts',JSON.stringify(mine));f.reset();render();location.hash='#blog'}
 render();
+(function(){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');const all=[...mine,...seed];
+const fresh=all.find(p=>p.d&&(Date.now()-new Date(p.d))<864e5)||all[0];
+document.getElementById('featuredBlog').innerHTML='<span class="tag">⭐ Featured Blog · 24 Hours</span><h3>'+fresh.t+'</h3><p>'+fresh.b+'</p><a href="#blog">Read daily posts →</a>'})();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
