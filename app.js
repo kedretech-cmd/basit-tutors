@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyBBHvn7JMhggIKVfucY-wwDmbIq_0CXF5Y",authDomain:"basit-tutors.firebaseapp.com",projectId:"basit-tutors",storageBucket:"basit-tutors.firebasestorage.app",messagingSenderId:"1080857010825",appId:"1:1080857010825:web:486f884062683ef20d5c58"};
+const firebaseConfig={apiKey:"AIzaSyBBHvn7JMhggIKVfucY-wwDmbIq_0CXF5Y",authDomain:"abdux.tech",projectId:"basit-tutors",storageBucket:"basit-tutors.firebasestorage.app",messagingSenderId:"1080857010825",appId:"1:1080857010825:web:486f884062683ef20d5c58"};
 const app=initializeApp(firebaseConfig);
 export const auth=getAuth(app), db=getFirestore(app);
 export const ADMIN_EMAILS=["kedretech@gmail.com","Abdulbasitabduyee16@gmail.com"];
