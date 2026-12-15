@@ -22,7 +22,7 @@ a{color:var(--blue);font-weight:700}.post{border-top:1px solid var(--line);paddi
 <textarea name="body" rows="6" required placeholder="Write today's English tip..."></textarea>
 <button class="btn">Publish Post</button></form></div>
 <div class="card"><h2>📚 Your Posts</h2><div id="list"></div></div>
-<div class="card"><h2>⚙️ Quick Links</h2>
+<div class="card"><h2>📅 Class Bookings</h2><div id="bookings"></div></div><div class="card"><h2>⚙️ Quick Links</h2>
 <p><a href="/">Home</a> · <a href="/#blog">Blog</a> · <a href="/#youtube">YouTube</a> · <a href="https://wa.me/251930998839">WhatsApp</a></p></div>
 </div>
 <script>
@@ -31,4 +31,6 @@ function render(){const p=posts();document.getElementById('list').innerHTML=p.le
 function addPost(f){const p=posts();p.unshift({d:new Date().toISOString(),t:f.title.value,c:f.cat.value,b:f.body.value});localStorage.setItem('basitPosts',JSON.stringify(p));f.reset();render();alert('Published! It is now featured on the home page for 24 hours.')}
 function del(i){const p=posts();p.splice(i,1);localStorage.setItem('basitPosts',JSON.stringify(p));render()}
 render();
+(function(){const b=JSON.parse(localStorage.getItem('basitBookings')||'[]');
+document.getElementById('bookings').innerHTML=b.length?b.map(x=>'<div class="post"><b>'+x.name+'</b> · '+x.service+'<br>'+x.level+' · '+x.date+' '+x.time+'<br>WhatsApp: '+x.phone+(x.note?'<br>Goal: '+x.note:'')+'</div>').join(''):'<p>No bookings yet on this device.</p>'})();
 </script></body></html>

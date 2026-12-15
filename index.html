@@ -70,7 +70,7 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%}*{min-width:0}</styl
 <a class="logo" href="#home"><span class="logo-mark">B</span>Basit_Tutors</a>
 <button class="menu" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Menu">☰</button>
 <nav class="links">
-<a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#blog">Blog</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#blog">Blog</a><a href="#youtube">YouTube</a><a href="#book">Book a Class</a><a href="#contact">Contact</a>
 <button class="toggle" onclick="document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'">🌙 Dark</button>
 <a class="btn btn-primary" href="https://wa.me/251930998839?text=Hello%20Basit%20Tutors%2C%20I%20want%20to%20start%20learning%20English." target="_blank" rel="noopener">Start Learning</a>
 </nav></div></header>
@@ -138,6 +138,33 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%}*{min-width:0}</styl
 <div class="card reveal"><p>“Grammar finally makes sense with these simple examples.”</p><b>⭐⭐⭐⭐⭐ Student</b></div>
 </div></div></section>
 
+
+<section id="book"><div class="wrap">
+<span class="tag">Online Classes</span><h2>Book Your Online English Class</h2>
+<p>Live one-to-one lessons online with Abdulbasit Sherefa. Choose your level, day and time — your booking goes straight to his WhatsApp.</p>
+<div class="grid">
+<div class="card reveal"><div class="icon">1️⃣</div><h3>Book a Class</h3><p>Fill the form with your level and preferred time.</p></div>
+<div class="card reveal"><div class="icon">2️⃣</div><h3>Confirm on WhatsApp</h3><p>Abdulbasit confirms your class time on WhatsApp.</p></div>
+<div class="card reveal"><div class="icon">3️⃣</div><h3>Learn Live Online</h3><p>Join your live lesson and practise speaking, grammar and vocabulary.</p></div>
+</div>
+<div class="card reveal" style="margin-top:22px"><h3>📅 Book Now</h3>
+<form onsubmit="event.preventDefault();bookClass(this)">
+<input name="name" required placeholder="Your full name">
+<input name="phone" required placeholder="Your WhatsApp number">
+<select name="level"><option>Beginner</option><option>Elementary</option><option>Intermediate</option><option>Advanced</option></select>
+<select name="service"><option>Online English Classes</option><option>Speaking Practice</option><option>Grammar Lessons</option><option>Personal Coaching</option></select>
+<input name="date" type="date" required>
+<input name="time" type="time" required>
+<textarea name="note" rows="3" placeholder="Your goal (optional) — e.g. speak fluently for work"></textarea>
+<button class="btn btn-primary">Book My Class on WhatsApp</button></form>
+<p id="bookOk" style="margin-top:12px"></p></div>
+</div></section>
+<section style="background:var(--sky)"><div class="wrap"><h2>Why Learn Online with Basit?</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">🏠</div><h3>Learn From Anywhere</h3><p>Classes from your phone or computer, wherever you are.</p></div>
+<div class="card reveal"><div class="icon">🎯</div><h3>Personal Plan</h3><p>Lessons built around your level and your goal.</p></div>
+<div class="card reveal"><div class="icon">📈</div><h3>Daily Progress</h3><p>Daily posts and practice between lessons keep you improving.</p></div>
+</div></div></section>
 <section id="contact" style="background:var(--sky)"><div class="wrap">
 <span class="tag">Contact</span><h2>Start Learning Today</h2>
 <div class="grid">
@@ -190,6 +217,10 @@ function render(){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]'
 document.getElementById('posts').innerHTML=[...mine,...seed].map(p=>`<article class="card reveal show"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p></article>`).join('')}
 function addPost(f){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');
 mine.unshift({d:new Date().toISOString(),t:f.title.value,c:f.cat.value,b:f.body.value});localStorage.setItem('basitPosts',JSON.stringify(mine));f.reset();render();location.hash='#blog'}
+function bookClass(f){const b={d:new Date().toISOString(),name:f.name.value,phone:f.phone.value,level:f.level.value,service:f.service.value,date:f.date.value,time:f.time.value,note:f.note.value};
+const all=JSON.parse(localStorage.getItem('basitBookings')||'[]');all.unshift(b);localStorage.setItem('basitBookings',JSON.stringify(all));
+document.getElementById('bookOk').innerHTML='<b>✅ Booking saved!</b> Opening WhatsApp to confirm...';
+location.href='https://wa.me/251930998839?text='+encodeURIComponent('Hello Basit Tutors! I want to book an online English class.\nName: '+b.name+'\nWhatsApp: '+b.phone+'\nLevel: '+b.level+'\nService: '+b.service+'\nDate: '+b.date+'\nTime: '+b.time+(b.note?'\nGoal: '+b.note:''))}
 render();
 (function(){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');const all=[...mine,...seed];
 const fresh=all.find(p=>p.d&&(Date.now()-new Date(p.d))<864e5)||all[0];
