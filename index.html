@@ -70,7 +70,7 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%}*{min-width:0}</styl
 <a class="logo" href="#home"><span class="logo-mark">B</span>Basit_Tutors</a>
 <button class="menu" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Menu">☰</button>
 <nav class="links">
-<a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#blog">Blog</a><a href="#youtube">YouTube</a><a href="#book">Book a Class</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="blog.html">Blog</a><a href="#youtube">YouTube</a><a href="#book">Book a Class</a><a href="#contact">Contact</a>
 <button class="toggle" onclick="document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'">🌙 Dark</button>
 <a class="btn btn-primary" href="https://wa.me/251930998839?text=Hello%20Basit%20Tutors%2C%20I%20want%20to%20start%20learning%20English." target="_blank" rel="noopener">Start Learning</a>
 </nav></div></header>
@@ -200,7 +200,7 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%}*{min-width:0}</styl
 <footer><div class="wrap">
 <h3 style="color:#fff">Basit_Tutors</h3>
 <p>Learn English Easily with Basit Tutors — online classes, speaking practice, grammar lessons and personal coaching by Abdulbasit Sherefa.</p>
-<p><a href="#home">Home</a> · <a href="#about">About</a> · <a href="#services">Services</a> · <a href="#blog">Blog</a> · <a href="#youtube">YouTube</a> · <a href="#contact">Contact</a></p>
+<p><a href="#home">Home</a> · <a href="#about">About</a> · <a href="#services">Services</a> · <a href="blog.html">Blog</a> · <a href="#youtube">YouTube</a> · <a href="#contact">Contact</a></p>
 <p>📞 +251 930 998 839 · ✉️ Abdulbasitabduyee16@gmail.com</p>
 <p>© <span id="year"></span> Basit_Tutors. All rights reserved.</p>
 </div></footer>
@@ -214,7 +214,7 @@ const today=new Date().toISOString();const seed=[
 {t:'Present Simple vs Present Continuous',c:'Grammar',b:'I work every day (habit) vs I am working now (happening now).'},
 {t:'Speak Every Day: 5-Minute Challenge',c:'Speaking',b:'Talk about your day in English for five minutes. Do not stop — fluency comes from practice.'}];
 function render(){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');
-document.getElementById('posts').innerHTML=[...mine,...seed].map(p=>`<article class="card reveal show"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p></article>`).join('')}
+const img={Grammar:'assets/grammar.jpg',Vocabulary:'assets/vocabulary.jpg',Speaking:'assets/speaking.jpg'};document.getElementById('posts').innerHTML=[...mine,...seed].map(p=>`<article class="card reveal show" style="padding:0;overflow:hidden"><img src="${img[p.c]||'assets/online.jpg'}" alt="${p.c}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:22px"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p><a href="blog.html">Read blog →</a></div></article>`).join('')}
 function addPost(f){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');
 mine.unshift({d:new Date().toISOString(),t:f.title.value,c:f.cat.value,b:f.body.value});localStorage.setItem('basitPosts',JSON.stringify(mine));f.reset();render();location.hash='#blog'}
 function bookClass(f){const b={d:new Date().toISOString(),name:f.name.value,phone:f.phone.value,level:f.level.value,service:f.service.value,date:f.date.value,time:f.time.value,note:f.note.value};

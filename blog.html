@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog — Basit_Tutors Daily English Posts</title>
+<meta name="description" content="Daily English learning posts by Abdulbasit Sherefa: grammar, vocabulary and speaking tips.">
+<link rel="canonical" href="https://abdux.tech/blog.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--blue:#1463ff;--sky:#eaf1ff;--text:#17233b;--muted:#5a6b84;--card:#fff;--bg:#f7faff;--line:#dbe7ff}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.65}
+h1,h2,h3{font-family:Poppins,sans-serif}.wrap{max-width:1160px;margin:auto;padding:34px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.pad{padding:22px}
+.tag{display:inline-block;background:var(--sky);color:var(--blue);font-weight:800;padding:5px 12px;border-radius:999px;font-size:.82rem}
+a{color:var(--blue);font-weight:700;text-decoration:none}p{color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.filters button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.filters button.on{background:var(--blue);color:#fff}</style></head>
+<body><div class="wrap">
+<p><a href="/">← Basit_Tutors Home</a></p>
+<h1>Daily English Blog</h1><p>Grammar, vocabulary and speaking tips by Abdulbasit Sherefa.</p>
+<div class="filters"><button class="on" onclick="filter('All',this)">All</button><button onclick="filter('Grammar',this)">Grammar</button><button onclick="filter('Vocabulary',this)">Vocabulary</button><button onclick="filter('Speaking',this)">Speaking</button></div>
+<div class="grid" id="posts"></div>
+</div><script>
+const seed=[
+{t:'5 Words to Sound Fluent',c:'Vocabulary',b:'Use actually, basically, especially, probably and finally to sound natural in conversation.'},
+{t:'Present Simple vs Present Continuous',c:'Grammar',b:'I work every day (habit) vs I am working now (happening now).'},
+{t:'Speak Every Day: 5-Minute Challenge',c:'Speaking',b:'Talk about your day in English for five minutes. Do not stop — fluency comes from practice.'}];
+const img={Grammar:'assets/grammar.jpg',Vocabulary:'assets/vocabulary.jpg',Speaking:'assets/speaking.jpg'};
+let cat='All';
+function render(){const mine=JSON.parse(localStorage.getItem('basitPosts')||'[]');
+const all=[...mine,...seed].filter(p=>cat==='All'||p.c===cat);
+document.getElementById('posts').innerHTML=all.map(p=>`<article class="card"><img src="${img[p.c]||'assets/online.jpg'}" alt="${p.c} thumbnail"><div class="pad"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p><a href="/#book">Book an online class →</a></div></article>`).join('')||'<p>No posts in this category yet.</p>'}
+function filter(c,btn){cat=c;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render()}
+render();
+</script></body></html>
