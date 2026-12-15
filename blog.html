@@ -30,4 +30,9 @@ const all=[...mine,...seed].filter(p=>cat==='All'||p.c===cat);
 document.getElementById('posts').innerHTML=all.map(p=>`<article class="card"><img src="${img[p.c]||'assets/online.jpg'}" alt="${p.c} thumbnail"><div class="pad"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p><a href="/#book">Book an online class →</a></div></article>`).join('')||'<p>No posts in this category yet.</p>'}
 function filter(c,btn){cat=c;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render()}
 render();
+</script><script type="module">
+import {loadPosts} from './app.js';
+const img={Grammar:'assets/grammar.jpg',Vocabulary:'assets/vocabulary.jpg',Speaking:'assets/speaking.jpg'};
+loadPosts().then(posts=>{if(!posts.length)return;window.__posts=posts;
+document.getElementById('posts').innerHTML=posts.map(p=>`<article class="card"><img src="${p.thumb||img[p.c]||'assets/online.jpg'}"><div class="pad"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p><a href="/#book">Book an online class →</a></div></article>`).join('')});
 </script></body></html>

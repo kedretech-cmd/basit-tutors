@@ -72,7 +72,7 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%}*{min-width:0}</styl
 <nav class="links">
 <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="blog.html">Blog</a><a href="#youtube">YouTube</a><a href="#book">Book a Class</a><a href="#contact">Contact</a>
 <button class="toggle" onclick="document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'">🌙 Dark</button>
-<a class="btn btn-primary" href="https://wa.me/251930998839?text=Hello%20Basit%20Tutors%2C%20I%20want%20to%20start%20learning%20English." target="_blank" rel="noopener">Start Learning</a>
+<button class="btn btn-ghost" id="authBtn">Sign in with Google</button><a class="btn btn-primary" href="#book">Start Learning</a>
 </nav></div></header>
 
 <main id="home">
@@ -228,5 +228,19 @@ document.getElementById('featuredBlog').innerHTML='<span class="tag">⭐ Feature
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-</body>
+<script type="module">
+import {auth,db,googleSignIn,signOut,onAuthStateChanged,collection,addDoc,serverTimestamp,loadPosts} from './app.js';
+const btn=document.getElementById('authBtn');
+btn.onclick=async()=>{if(auth.currentUser){await signOut(auth)}else{try{await googleSignIn()}catch(e){alert('Sign-in failed: '+e.message)}}};
+onAuthStateChanged(auth,u=>{btn.textContent=u?('👤 '+(u.displayName||u.email)+' · Sign out'):'Sign in with Google'});
+const img={Grammar:'assets/grammar.jpg',Vocabulary:'assets/vocabulary.jpg',Speaking:'assets/speaking.jpg'};
+loadPosts().then(posts=>{if(!posts.length)return;
+document.getElementById('posts').innerHTML=posts.map(p=>`<article class="card reveal show" style="padding:0;overflow:hidden"><img src="${p.thumb||img[p.c]||'assets/online.jpg'}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:22px"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.b}</p><a href="blog.html">Read blog →</a></div></article>`).join('');
+const fresh=posts[0];const fb=document.getElementById('featuredBlog');
+if(fb)fb.innerHTML='<span class="tag">⭐ Featured Blog · 24 Hours</span><h3>'+fresh.t+'</h3><p>'+fresh.b+'</p><a href="blog.html">Read daily posts →</a>';});
+window.bookClass=async f=>{const b={name:f.name.value,phone:f.phone.value,level:f.level.value,service:f.service.value,date:f.date.value,time:f.time.value,note:f.note.value,email:auth.currentUser?.email||'',createdAt:serverTimestamp()};
+try{await addDoc(collection(db,'bookings'),b)}catch(e){}
+document.getElementById('bookOk').innerHTML='<b>✅ Booking saved!</b> Opening WhatsApp to confirm...';
+location.href='https://wa.me/251930998839?text='+encodeURIComponent('Hello Basit Tutors! I want to book an online English class.\nName: '+b.name+'\nWhatsApp: '+b.phone+'\nLevel: '+b.level+'\nService: '+b.service+'\nDate: '+b.date+'\nTime: '+b.time+(b.note?'\nGoal: '+b.note:''))};
+</script></body>
 </html>
