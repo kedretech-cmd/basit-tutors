@@ -4,7 +4,7 @@ import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, d
 const firebaseConfig={apiKey:"AIzaSyBBHvn7JMhggIKVfucY-wwDmbIq_0CXF5Y",authDomain:"abdux.tech",projectId:"basit-tutors",storageBucket:"basit-tutors.firebasestorage.app",messagingSenderId:"1080857010825",appId:"1:1080857010825:web:486f884062683ef20d5c58"};
 const app=initializeApp(firebaseConfig);
 export const auth=getAuth(app), db=getFirestore(app);
-export const ADMIN_EMAILS=["kedretech@gmail.com","Abdulbasitabduyee16@gmail.com"];
+export const ADMIN_EMAILS=["kedretech@gmail.com","Abdulbasitabduyee16@gmail.com","abdulbasitsherefa16@gmail.com"];
 export async function googleSignIn(){const r=await signInWithPopup(auth,new GoogleAuthProvider());await saveUser(r.user);return r.user}
 export async function saveUser(u){try{await setDoc(doc(db,"users",u.uid),{name:u.displayName||"",email:u.email||"",photo:u.photoURL||"",lastLogin:serverTimestamp()},{merge:true})}catch(e){}}
 export {signOut,onAuthStateChanged,collection,addDoc,getDocs,query,orderBy,deleteDoc,doc,setDoc,serverTimestamp};
